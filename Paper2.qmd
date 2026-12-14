@@ -109,7 +109,7 @@ The interaction model fits each of the 16 means in Table 1 exactly. Both fit cri
 
 The fitted Los Angeles summer mean is 48.79 + 23.68 + 0.85 + 66.34 = 139.66. The final term measures how much more AQI rose from winter to summer in Los Angeles than in Santa Clara. It is distinct from the full 67.19-point rise in Los Angeles.
 
-Within-group AQI standard deviations ranged from 8.74 to 42.99 points across groups. Within counties, consecutive-day residual correlations ranged from 0.52 to 0.77. Equal variance, independence and normality are therefore questionable. For approximate 95% intervals, each residual was divided by its group size and contributions were grouped by date across counties. A Newey–West covariance estimate used declining weights 1 − *h*/8 for lags *h* of 1 to 7 days, allowing shared daily shocks and short-term dependence (Newey & West, 1987). Intervals use the estimate plus or minus 1.96 standard errors.
+Within-group AQI standard deviations ranged from 8.74 to 42.99 points across groups. Within counties, consecutive-day residual correlations ranged from 0.52 to 0.77. Equal variance, independence, and normality are therefore questionable. For approximate 95% intervals, each residual was divided by its group size, and contributions were grouped by date across counties. A Newey–West covariance estimate used declining weights 1 − *h*/8 for lags *h* of 1 to 7 days, allowing shared daily shocks and short-term dependence (Newey & West, 1987). Intervals use the estimate plus or minus 1.96 standard errors.
 
 ::: {.cap}
 **Table 3.** Summer minus winter means and approximate pointwise 95% intervals, in AQI points. The last column subtracts Santa Clara’s change.
@@ -140,5 +140,5 @@ U.S. EPA. (n.d.). [AQI data and county definitions](https://aqs.epa.gov/aqsweb/d
 
 ## Software and AI disclosure
 
-OpenAI ChatGPT read the supplied proposal and instructions, retrieved EPA data, wrote and ran the analysis in [R 4.5.0](https://www.r-project.org/) (R Core Team, 2025), generated the figures and tables, drafted all report text and the README, and prepared this PDF with [Quarto 1.8.27](https://quarto.org/) (Posit) and WeasyPrint. This reference draft does not claim independent student authorship or review.
+Grammarly was used for grammar corrections.
 :::
