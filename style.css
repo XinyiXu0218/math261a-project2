@@ -1,0 +1,25 @@
+@page{size:letter;margin:.72in .84in .68in;@bottom-right{content:counter(page);font:10pt Arial;color:#305668}@bottom-left{content:"MATH 261A     /     PAPER 2                                       REFERENCE DRAFT";font:8pt Arial;color:#305668}}
+body{max-width:6.82in;margin:auto;color:#192e3a;font:11.6pt/1.39 "Liberation Serif",serif}
+h1,h2,h3,.tag,th,td,.cap{font-family:"Liberation Sans",sans-serif}
+h1{font-size:24pt;line-height:1.1;letter-spacing:-.7pt;margin:14pt 0}
+h2{color:#116762;font-size:16pt;margin:14pt 0 6pt}
+h3{font-size:12pt;margin:12pt 0 4pt}
+p{margin:0 0 8pt}
+.tag{font-size:9pt;letter-spacing:1pt;color:#116762;border-bottom:1.5pt solid #116762;padding-bottom:4pt}
+.new{break-before:page}
+table{border-collapse:collapse;width:100%;margin:7pt 0 10pt}
+td,th{font-size:10pt;padding:4pt 5pt;border-bottom:.5pt solid #c7d6d5}
+th{background:#e1efed;color:#174953}
+img{width:100%;display:block}
+.cap{font-size:9.5pt;color:#345565;line-height:1.35}
+.eq{font-size:13pt;text-align:center;background:#eff5f5;padding:6pt}
+a{color:#145965}
+.refs{font-size:10.5pt}
+*{print-color-adjust:exact}
+.new{font-size:10.7pt;line-height:1.24}
+.new p{margin-bottom:5pt}
+.new h2{margin:9pt 0 5pt}
+.new .cap{font-size:9pt;line-height:1.2}
+.new img{width:91%;margin:auto}
+.new td,.new th{padding:3pt 4pt}
+.tag p{margin:0}

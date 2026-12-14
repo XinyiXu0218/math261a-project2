@@ -1,0 +1,144 @@
+---
+pagetitle: "Seasonal AQI in four California counties"
+format:
+  html:
+    theme: none
+    css: style.css
+    embed-resources: true
+    toc: false
+    section-divs: false
+---
+
+::: {.tag}
+MATH 261A   /   PAPER 2     •     XINYI     •     DECEMBER 14, 2026
+:::
+
+# Seasonal differences in daily AQI across four California counties in 2024
+
+## Abstract
+
+A single seasonal average for California can hide differences in when air quality deteriorates locally. This study compares additive and interaction regressions using 1,461 daily Air Quality Index (AQI) observations from four California counties in 2024. Summer means exceeded winter means by 67.19 points in Los Angeles, 29.50 in Fresno, 14.38 in Sacramento and just 0.85 in Santa Clara. Allowing seasonal changes to vary by county raised adjusted R² from 0.434 to 0.514. These differences make county-specific summaries more informative for describing 2024, although one year cannot establish a recurring seasonal pattern.
+
+## Introduction
+
+On a summer day in 2024, an AQI above 100 was common in Los Angeles County and unusual in Santa Clara County. That threshold was exceeded on 77 of 92 summer days in Los Angeles and only once in Santa Clara. Higher AQI values indicate worse air quality (U.S. EPA, n.d.). The contrast raises a question that summer observations alone cannot answer. Were the two counties already that different in winter?
+
+A county can have a high annual average because air quality stays relatively poor throughout the year or because a few months look very different from the rest. A regression with one effect for county and another for season allows different baselines but requires the same seasonal change everywhere. That restriction matters if someone wants to use a regional summary to describe local conditions.
+
+This paper asks how seasonal changes in mean daily AQI differed among Santa Clara, Los Angeles, Sacramento and Fresno counties in 2024. The main comparison is summer minus winter. Spring and fall are included to show whether the summer contrast captures the full pattern.
+
+The next section examines monitoring coverage and daily distributions. Two regressions then quantify how much the county gaps changed. The Los Angeles–Santa Clara gap widened from 23.68 points in winter to 90.02 in summer. The final section considers how persistent pollution episodes and unequal monitoring coverage limit the interpretation of that change.
+
+::: {.new}
+::: {.tag}
+02    /    OBSERVATIONS AND MEASUREMENT
+:::
+
+## Data
+
+The U.S. Environmental Protection Agency (EPA) publishes daily county summaries from its air monitoring network (U.S. EPA, 2026). Each row represents one county on one reporting date. The response is the published daily AQI, a unitless index determined by the highest applicable pollutant index across reporting sites. It describes the worst reported conditions in the county and can differ from the exposure of a typical resident (U.S. EPA, n.d.).
+
+State and county names identify the four California counties. The calendar month defines winter (January, February and December 2024), spring (March–May), summer (June–August) and fall (September–November). Winter therefore combines two separate periods. Each reported county-day receives equal weight.
+
+Of 1,464 possible records in this leap year, 1,461 were present. Santa Clara lacked March 15, 17 and 18. No county-date pair appeared twice, and all retained AQI values were recorded. The analysis leaves the three dates missing. Their absence could affect the spring comparison if those days had unusual conditions.
+
+::: {.cap}
+**Table 1.** Coverage and mean daily AQI by season. Sites gives the daily range of reporting site counts. Each county has 91 winter, 92 summer and 91 fall days. Spring has 92 days except in Santa Clara (89).
+:::
+
+| County | Days | Sites | Winter | Spring | Summer | Fall |
+|:--|--:|--:|--:|--:|--:|--:|
+| Santa Clara | 363 | 1–5 | 48.79 | 39.12 | 49.64 | 46.04 |
+| Los Angeles | 366 | 12–14 | 72.47 | 65.99 | 139.66 | 99.60 |
+| Sacramento | 366 | 5–7 | 51.79 | 45.45 | 66.17 | 55.27 |
+| Fresno | 366 | 8–11 | 69.11 | 54.77 | 98.61 | 83.04 |
+
+<img src="output/boxes.png" alt="Seasonal boxplots of daily AQI by county">
+
+::: {.cap}
+**Figure 1.** Daily AQI in winter, spring, summer and fall, from left to right. Boxes span the middle 50%, lines mark medians and diamonds mark means. Whiskers reach the last observation within 1.5 box lengths of the box. Circles show more distant days.
+:::
+
+Spring had the lowest mean in every county. The Los Angeles summer median was 145, so a few extreme days alone cannot explain the summer peak. Santa Clara’s summer and winter means were nearly equal despite a drop in spring.
+:::
+
+::: {.new}
+::: {.tag}
+03    /    MODEL COMPARISON
+:::
+
+## Methods
+
+Let *Y*<sub>ct</sub> be AQI in county *c* on date *t*, and let *s* denote the season of that date. The two ordinary least squares models minimize the sum of squared differences between observed and fitted AQI.
+
+::: {.eq}
+Additive  *Y*<sub>ct</sub> = β₀ + α<sub>c</sub> + γ<sub>s</sub> + ε<sub>ct</sub> <br>
+Interaction  *Y*<sub>ct</sub> = β₀ + α<sub>c</sub> + γ<sub>s</sub> + δ<sub>cs</sub> + ε<sub>ct</sub>
+:::
+
+With Santa Clara and winter as references, β₀ is Santa Clara’s winter mean. In the interaction model, α<sub>c</sub> is the winter gap from Santa Clara, γ<sub>s</sub> is Santa Clara’s change from winter, and δ<sub>cs</sub> is the additional change in county *c*. Reference effects and interactions involving either reference are zero. The error ε<sub>ct</sub> is the daily deviation from the modeled mean, assumed to average zero within each group.
+
+The additive model sets all nine free interactions to zero. The nested F-test compares this null hypothesis with the alternative that at least one differs from zero. It divides the reduction in squared error per added coefficient by the full model’s residual mean square. Adjusted R² rewards explained variation while penalizing added predictors. A lower Akaike information criterion (AIC) indicates a better tradeoff between fit and complexity under the working Gaussian model.
+
+## Results
+
+::: {.cap}
+**Table 2.** Fits to the same 1,461 observations. RMSE is the square root of the mean squared residual in AQI points. It measures in-sample error.
+:::
+
+| Model | Mean parameters | Adjusted R² | AIC | RMSE |
+|:--|--:|--:|--:|--:|
+| Additive | 7 | 0.434 | 13,755.53 | 26.66 |
+| Interaction | 16 | 0.514 | 13,541.79 | 24.63 |
+
+The interaction model fits each of the 16 means in Table 1 exactly. Both fit criteria favor it, and it directly estimates the seasonal differences of interest. The conventional test gives *F*(9, 1445) = 27.60, nominal *p* < 0.001. The residuals below make the exact Gaussian test unreliable, so the model choice rests primarily on the observed contrasts and improvement in fit.
+
+<img src="output/checks.png" alt="Residuals versus fitted, normal quantile plot and Los Angeles residual series">
+
+::: {.cap}
+**Figure 2.** Residual spread varies with the fitted mean. The normal quantile plot shows a long upper tail, and Los Angeles residuals often stay on one side of zero for successive days.
+:::
+:::
+
+::: {.new}
+::: {.tag}
+04    /    INTERPRETATION AND LIMITS
+:::
+
+## How much did the seasonal changes differ?
+
+The fitted Los Angeles summer mean is 48.79 + 23.68 + 0.85 + 66.34 = 139.66. The final term measures how much more AQI rose from winter to summer in Los Angeles than in Santa Clara. It is distinct from the full 67.19-point rise in Los Angeles.
+
+Within-group AQI standard deviations ranged from 8.74 to 42.99 points across groups. Within counties, consecutive-day residual correlations ranged from 0.52 to 0.77. Equal variance, independence and normality are therefore questionable. For approximate 95% intervals, each residual was divided by its group size and contributions were grouped by date across counties. A Newey–West covariance estimate used declining weights 1 − *h*/8 for lags *h* of 1 to 7 days, allowing shared daily shocks and short-term dependence (Newey & West, 1987). Intervals use the estimate plus or minus 1.96 standard errors.
+
+::: {.cap}
+**Table 3.** Summer minus winter means and approximate pointwise 95% intervals, in AQI points. The last column subtracts Santa Clara’s change.
+:::
+
+| County | Change | 95% interval | Extra change vs. Santa Clara (95% interval) |
+|:--|--:|--:|--:|
+| Santa Clara | 0.85 | [−7.62, 9.32] | Reference |
+| Los Angeles | 67.19 | [51.90, 82.48] | 66.34 [52.55, 80.14] |
+| Sacramento | 14.38 | [3.91, 24.86] | 13.53 [6.88, 20.18] |
+| Fresno | 29.50 | [10.39, 48.61] | 28.65 [15.34, 41.96] |
+
+The Los Angeles interaction interval remained above zero with 3-day [54.22, 78.46] and 14-day [50.39, 82.29] lags. Restricting all counties to 363 shared dates left summer and winter unchanged and gave a similar overall *F*(9, 1436) = 27.16. These checks describe sensitivity under a short-memory process. They cannot measure year-to-year variation.
+
+## Discussion
+
+The strongest seasonal rise occurred in Los Angeles. Fresno and Sacramento showed smaller increases, while Santa Clara’s interval included zero. A common summer adjustment would obscure these differences. Santa Clara still showed seasonal variation, with spring averaging 9.67 points below winter.
+
+Counties with more sites have more opportunities to record a high value. Site-level EPA measurements from a stable set of monitors would help assess this bias. Several years of pollutant-specific observations linked to weather and smoke records could show whether these differences recur and which pollutants drive them. The present comparisons establish no causal effect of season.
+
+## References
+
+::: {.refs}
+Newey, W. K., & West, K. D. (1987). A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix. *Econometrica, 55*(3), 703–708. [doi:10.2307/1913610](https://doi.org/10.2307/1913610)
+
+U.S. EPA. (n.d.). [AQI data and county definitions](https://aqs.epa.gov/aqsweb/documents/aqi/aqi_data.html). • U.S. EPA. (2026). [Daily AQI by county, 2024](https://aqs.epa.gov/aqsweb/airdata/download_files.html).
+:::
+
+## Software and AI disclosure
+
+OpenAI ChatGPT read the supplied proposal and instructions, retrieved EPA data, wrote and ran the analysis in [R 4.5.0](https://www.r-project.org/) (R Core Team, 2025), generated the figures and tables, drafted all report text and the README, and prepared this PDF with [Quarto 1.8.27](https://quarto.org/) (Posit) and WeasyPrint. This reference draft does not claim independent student authorship or review.
+:::
